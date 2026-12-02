@@ -1,6 +1,6 @@
 # Backend, Applied AI & Creative Technology Portfolio
 
-Two case studies cover conversational commerce and email-to-AI workflows. A digital art project brings together Android, Android TV and a web gallery.
+Two case studies cover conversational commerce and email-to-AI workflows. Two art projects include a digital exhibition for Android and Android TV.
 
 ## Engineering projects
 
@@ -13,9 +13,15 @@ The two QDF projects have separate codebases and verification records. The store
 
 ## Digital art
 
-**Joseph** explores how moving digital sculptures can be exhibited on personal and shared screens. JosephMobile pairs an Android gallery with account-synced artwork selections, JosephTV presents those selections on a smart TV, and JosephWeb is a web gallery prototype. The project documents 3D modelling in ZBrush and live scenes rendered using OpenGL and GLSL.
+### Digital Space is true
 
-[JosephMobile](https://github.com/josefdeutsch/josefmobile) · [JosephTV](https://github.com/josefdeutsch/joseftv) · [JosephWeb](https://github.com/josefdeutsch/josefweb)
+A digital exhibition for moving sculptures. Viewers select work in JosephMobile and display their selections on Android TV with JosephTV. The project documents 3D modelling in ZBrush and live scenes rendered using OpenGL and GLSL.
+
+[JosephMobile](https://github.com/josefdeutsch/josefmobile) · [JosephTV](https://github.com/josefdeutsch/joseftv)
+
+### A Big pattern
+
+Completed an independent art project originally presented on its own website. [Website forthcoming](https://example.invalid/a-big-pattern)
 
 ## Verification
 
