@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT_IDS = {"qdf", "job-researcher", "prospect-orchestrator"}
+PROJECT_IDS = {"qdf", "qdf-aws-workflows"}
 DOCUMENTS = {
     "overview": "README.md",
     "decisions": "DECISIONS.md",
@@ -54,11 +54,11 @@ def check_index():
     require(index["schema_version"] == 1, "Unsupported index schema version")
     require(index["repository_kind"] == "documentation_portfolio", "Wrong repository kind")
     valid_date(index["content_baseline_date"])
-    require(index["implementation_access"]["visibility"] == "private", "Check source visibility")
+    require(index["implementation_access"]["visibility"] == "mixed", "Check source visibility")
     require(index["evidence_policy"]["application_tests_executed_in_this_repository"] is False,
-            "Do not claim private tests were run here")
+            "Do not claim application tests were run here")
     projects = index["projects"]
-    require(unique_ids(projects, "projects") == PROJECT_IDS, "Expected the three distinct projects")
+    require(unique_ids(projects, "projects") == PROJECT_IDS, "Unexpected indexed projects")
     indexed_documents = set()
     capability_count = metric_count = 0
     allowed_provenance = {
@@ -67,6 +67,8 @@ def check_index():
         "historical_development_ledger", "synthetic_scenario_in_reviewed_ledger",
     }
     for project in projects:
+        implementation_status = ("inspected_public_source" if project.get("source_url")
+                                 else "implementation_described_in_supplied_export")
         directory = f"projects/{project['id']}"
         require(project["directory"] == directory, f"Wrong directory for {project['id']}")
         require(bool(project["summary"]) and bool(project["stack"]) and bool(project["limitations"]),
@@ -90,7 +92,7 @@ def check_index():
                         f"Unknown evidence ID: {project['id']}:{item['id']}")
                 if group == "capabilities":
                     require(bool(references), f"Capability needs a claim: {item['id']}")
-                    require(item["status"] == "implementation_described_in_supplied_export",
+                    require(item["status"] == implementation_status,
                             f"Unsupported implementation status: {item['id']}")
                     capability_count += 1
                 else:
@@ -101,7 +103,7 @@ def check_index():
                     require(item["provenance"] in allowed_provenance,
                             f"Unknown provenance: {item['id']}")
                     require(item["executed_in_this_repository"] is False,
-                            f"Do not claim a private measurement was run here: {item['id']}")
+                            f"Do not claim an application measurement was run here: {item['id']}")
                     if item["observed_on"] is not None:
                         valid_date(item["observed_on"])
                         require(item["observed_on"] <= index["content_baseline_date"],
@@ -163,7 +165,7 @@ def main():
     print(f"PASS: {projects} projects, {documents} Markdown documents, {links} local links")
     print(f"PASS: {capabilities} indexed capabilities and {metrics} qualified metrics reference evidence")
     print(f"PASS: balanced code fences; {diagrams} Mermaid blocks inventoried (not rendered)")
-    print("Scope: documentation consistency only; private source and application tests not executed.")
+    print("Scope: documentation consistency only. Application tests were not executed here.")
     return 0
 
 

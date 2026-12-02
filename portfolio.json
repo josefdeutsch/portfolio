@@ -1,26 +1,116 @@
 {
   "schema_version": 1,
   "repository_kind": "documentation_portfolio",
-  "content_baseline_date": "2026-11-15",
+  "content_baseline_date": "2026-12-02",
   "target_roles": [
     "Backend Engineer",
     "Applied AI Engineer",
     "Cloud-focused Software Engineer"
   ],
   "implementation_access": {
-    "visibility": "private",
+    "visibility": "mixed",
     "available_on_request": true,
-    "request_method": "Use the channel through which this portfolio was shared; name the project and capability to review."
+    "request_method": "The AWS storefront source is public. For email framework source access, use the channel through which this portfolio was shared."
   },
   "evidence_policy": {
-    "source": "User-supplied private-project documentation exports.",
+    "source": "Public AWS Workflows repository and release record, with a supplied documentation export for the email framework.",
     "application_tests_executed_in_this_repository": false,
-    "examples": "Illustrative synthetic explanations; not source excerpts, runnable demos, or new results.",
+    "examples": "Illustrative scenarios explain implementation behavior. They do not establish additional results.",
     "claim_identifiers": "Project-scoped: <project-id>:<E-number>.",
-    "verification_limit": "Public descriptions and reported records require private source access for independent implementation verification.",
+    "verification_limit": "Read the public storefront source directly. Email framework implementation checks require private source access. Recorded historical results do not establish current uptime.",
     "metric_dates": "observed_on is the reported run/operation date; null means the supplied export does not establish the exact date."
   },
   "projects": [
+    {
+      "id": "qdf-aws-workflows",
+      "name": "QDF AWS Workflows — Conversational Storefront",
+      "aliases": [
+        "Quick & Dirty Fix AWS Workflows"
+      ],
+      "summary": "Reference storefront with account-scoped catalog and order tools, order drafts, explicit confirmation, and transactional order and inventory updates.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Amazon Bedrock",
+        "Amazon Cognito",
+        "AWS Lambda",
+        "Amazon Aurora DSQL",
+        "AWS AppSync Events",
+        "Python AWS CDK"
+      ],
+      "source_url": "https://github.com/josefdeutsch/qdf-aws-workflows",
+      "capabilities": [
+        {
+          "id": "conversational-tools",
+          "summary": "Catalog, policy, drafts and customer order lookup",
+          "evidence_ids": [
+            "E01"
+          ],
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "status": "inspected_public_source"
+        },
+        {
+          "id": "transactional-order-confirmation",
+          "summary": "Explicit confirmation and transactional updates with replay protection",
+          "evidence_ids": [
+            "E02"
+          ],
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "status": "inspected_public_source"
+        },
+        {
+          "id": "post-commit-notification",
+          "summary": "Event publishing after a newly committed order",
+          "evidence_ids": [
+            "E03"
+          ],
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "status": "inspected_public_source"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "reported-web-tests",
+          "value": 34,
+          "unit": "passing_tests",
+          "observed_on": "2026-12-02",
+          "provenance": "historical_test_run_reported",
+          "evidence_ids": [
+            "E04"
+          ],
+          "qualifications": "Web unit tests in the source repository.",
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "executed_in_this_repository": false
+        },
+        {
+          "id": "reported-db-tests",
+          "value": 78,
+          "unit": "passing_tests",
+          "observed_on": "2026-12-02",
+          "provenance": "historical_test_run_reported",
+          "evidence_ids": [
+            "E04"
+          ],
+          "qualifications": "Database unit tests in the source repository.",
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "executed_in_this_repository": false
+        }
+      ],
+      "limitations": [
+        "The release record reports that the configured Bedrock model had zero quota, blocking live chat and full order acceptance.",
+        "The reference storefront has one product. Payment, fulfillment, and voice are outside current scope."
+      ],
+      "directory": "projects/qdf-aws-workflows",
+      "documents": {
+        "overview": "projects/qdf-aws-workflows/README.md",
+        "decisions": "projects/qdf-aws-workflows/DECISIONS.md",
+        "examples": "projects/qdf-aws-workflows/EXAMPLES.md",
+        "architecture": "projects/qdf-aws-workflows/ARCHITECTURE.md",
+        "engineering": "projects/qdf-aws-workflows/ENGINEERING.md",
+        "operations": "projects/qdf-aws-workflows/OPERATIONS.md",
+        "evidence": "projects/qdf-aws-workflows/EVIDENCE.md"
+      }
+    },
     {
       "id": "qdf",
       "name": "QDF — AI Email Processing Framework",
@@ -140,304 +230,6 @@
         "author_approved_on": "2026-11-15",
         "approved_account_document": "projects/qdf/EVIDENCE.md"
       }
-    },
-    {
-      "id": "job-researcher",
-      "name": "JobResearcher — Job Discovery and Application Preparation",
-      "aliases": [
-        "JobResearcher",
-        "Job Researcher"
-      ],
-      "summary": "Bounded vacancy discovery, evidence-linked assessments, approved-fact PDF preparation, and human-controlled browser submission.",
-      "stack": [
-        "Python 3.12+",
-        "FastAPI",
-        "Uvicorn",
-        "HTTPX",
-        "SQLite",
-        "OpenAI API",
-        "JSON Schema",
-        "Playwright",
-        "Chromium",
-        "pypdf",
-        "GitHub API",
-        "Gmail API",
-        "OAuth 2.0 with PKCE",
-        "Docker Compose",
-        "AWS EC2"
-      ],
-      "capabilities": [
-        {
-          "id": "versioned-assessments",
-          "summary": "Content/context-bound assessments and retained history",
-          "evidence_ids": [
-            "E02",
-            "E05"
-          ],
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "evidence-grounded-selection",
-          "summary": "Structured AI with evidence IDs and deterministic eligibility checks",
-          "evidence_ids": [
-            "E03",
-            "E04"
-          ],
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "validated-documents",
-          "summary": "Approved facts, project coverage, PDF content/page validation",
-          "evidence_ids": [
-            "E07"
-          ],
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "human-browser-handoff",
-          "summary": "Same-session review and conservative submission recovery",
-          "evidence_ids": [
-            "E08",
-            "E09"
-          ],
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        }
-      ],
-      "metrics": [
-        {
-          "id": "reported-tests",
-          "value": 379,
-          "unit": "passing_tests",
-          "observed_on": "2026-11-13",
-          "provenance": "historical_test_run_reported",
-          "evidence_ids": [],
-          "qualifications": "Recorded suite, one warning; not rerun for the export.",
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "executed_in_this_repository": false
-        },
-        {
-          "id": "verified-additional-boards",
-          "value": 104,
-          "unit": "verified_additional_boards",
-          "observed_on": null,
-          "provenance": "historical_source_expansion_reported",
-          "evidence_ids": [
-            "E01"
-          ],
-          "qualifications": "104 of 106 proposed additional boards; two responses exceeded the existing size limit. Total configured sources: 109, including five original feeds.",
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "executed_in_this_repository": false
-        },
-        {
-          "id": "reassessed-jobs",
-          "value": 1722,
-          "unit": "stored_jobs_reassessed",
-          "observed_on": "2026-11-13",
-          "provenance": "historical_deployment_record",
-          "evidence_ids": [
-            "E05"
-          ],
-          "qualifications": "Policy refresh reused technical assessments without a batch model rerun; retained 2,098 prior assessment records.",
-          "evidence_document": "projects/job-researcher/EVIDENCE.md",
-          "executed_in_this_repository": false
-        }
-      ],
-      "limitations": [
-        "Final submissions remain human-controlled in the latest recorded mode.",
-        "Form recipes are provider-specific; verification can require manual completion.",
-        "Selection text rules are heuristic.",
-        "A PDF check does not establish universal ATS compatibility.",
-        "No hiring outcome, exhaustive coverage, or model accuracy metric is established."
-      ],
-      "directory": "projects/job-researcher",
-      "documents": {
-        "overview": "projects/job-researcher/README.md",
-        "decisions": "projects/job-researcher/DECISIONS.md",
-        "examples": "projects/job-researcher/EXAMPLES.md",
-        "architecture": "projects/job-researcher/ARCHITECTURE.md",
-        "engineering": "projects/job-researcher/ENGINEERING.md",
-        "operations": "projects/job-researcher/OPERATIONS.md",
-        "evidence": "projects/job-researcher/EVIDENCE.md"
-      }
-    },
-    {
-      "id": "prospect-orchestrator",
-      "name": "Prospect Orchestrator — Persistent Enrichment and AI Classification",
-      "aliases": [
-        "Prospect Orchestrator",
-        "QDF Prospect Orchestrator"
-      ],
-      "summary": "Persistent enrichment and classification, shared launch admission, and an isolated operations/repair agent with independent host authority; live operations-model inference disabled.",
-      "stack": [
-        "Python 3.12",
-        "FastAPI",
-        "Pydantic",
-        "Uvicorn",
-        "asyncio",
-        "HTTPX",
-        "SQLite",
-        "OpenAI Chat Completions",
-        "PhantomBuster",
-        "Docker Compose",
-        "AWS EC2",
-        "pytest",
-        "Ruff",
-        "systemd"
-      ],
-      "capabilities": [
-        {
-          "id": "transactional-workflow",
-          "summary": "Stable identities, claim transactions, and result references",
-          "evidence_ids": [
-            "E03"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "external-operation-recovery",
-          "summary": "Known-ID monitoring, orphan handling, and uncertainty guards",
-          "evidence_ids": [
-            "E04",
-            "E05"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "paid-response-recovery",
-          "summary": "Correlated local receipts and interrupted-commit recovery",
-          "evidence_ids": [
-            "E08"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "invitation-protection",
-          "summary": "Person-level suppression and schedule/quota checks",
-          "evidence_ids": [
-            "E09"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "shared-launch-admission",
-          "summary": "Transactional launch admission with fair tickets, reviewed allowances, cooldowns and uncertainty holds",
-          "evidence_ids": [
-            "E15"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        },
-        {
-          "id": "isolated-operations-repair",
-          "summary": "Model/tool incident and repair paths behind independent host authority; live inference disabled",
-          "evidence_ids": [
-            "E16"
-          ],
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "status": "implementation_described_in_supplied_export"
-        }
-      ],
-      "metrics": [
-        {
-          "id": "reported-tests",
-          "value": 681,
-          "unit": "passing_tests",
-          "observed_on": "2026-11-14",
-          "provenance": "historical_test_run_reported",
-          "evidence_ids": [
-            "E10",
-            "E11",
-            "E15",
-            "E16"
-          ],
-          "qualifications": "Final exact-source offline acceptance. Two historical-evidence checks skipped; 45 focused replacement checks overlap this suite and must not be added. No application tests rerun in the public checkout.",
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "executed_in_this_repository": false
-        },
-        {
-          "id": "synthetic-companies",
-          "value": 150,
-          "unit": "synthetic_companies",
-          "observed_on": null,
-          "provenance": "synthetic_scenario_in_reviewed_ledger",
-          "evidence_ids": [
-            "E10"
-          ],
-          "qualifications": "Test scenario dimensions; not acquired customers or measured throughput.",
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "executed_in_this_repository": false
-        },
-        {
-          "id": "synthetic-associations",
-          "value": 450,
-          "unit": "synthetic_person_company_associations",
-          "observed_on": null,
-          "provenance": "synthetic_scenario_in_reviewed_ledger",
-          "evidence_ids": [
-            "E10"
-          ],
-          "qualifications": "Test scenario dimensions with mocked providers; not real invitations.",
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "executed_in_this_repository": false
-        },
-        {
-          "id": "historical-evidence-skips",
-          "value": 2,
-          "unit": "skipped_historical_evidence_checks",
-          "observed_on": "2026-11-14",
-          "provenance": "historical_test_run_reported",
-          "evidence_ids": [
-            "E11",
-            "E16"
-          ],
-          "qualifications": "Two original terminal witnesses unavailable; skips are not passes. Separate from Search Export remaining a scaffold.",
-          "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-          "executed_in_this_repository": false
-        }
-      ],
-      "limitations": [
-        "Live operations-model inference remains disabled; live autonomous production repair was not demonstrated.",
-        "Automatic source promotion covers four reviewed failure/recovery functions; wider changes require review.",
-        "Unattended GitHub publication is not configured.",
-        "Search Export has no business adapter.",
-        "Shared admission controls QDF launch paths, not independent provider-dashboard schedules or other tools.",
-        "Provider acknowledgment is separate from delivery and acceptance.",
-        "Business services share a single-writer SQLite database on one host; operational agent/actuator journals are separate.",
-        "Full live-pipeline acceptance and current authentication are not established."
-      ],
-      "directory": "projects/prospect-orchestrator",
-      "documents": {
-        "overview": "projects/prospect-orchestrator/README.md",
-        "decisions": "projects/prospect-orchestrator/DECISIONS.md",
-        "examples": "projects/prospect-orchestrator/EXAMPLES.md",
-        "architecture": "projects/prospect-orchestrator/ARCHITECTURE.md",
-        "engineering": "projects/prospect-orchestrator/ENGINEERING.md",
-        "operations": "projects/prospect-orchestrator/OPERATIONS.md",
-        "evidence": "projects/prospect-orchestrator/EVIDENCE.md"
-      },
-      "personal_contribution": {
-        "statement": "I designed seven independently invocable application containers for stage-by-stage exercise, alternative Search/List entry points, shared SQLite coordination with five-second eligibility polling, and relational result references. I wrote the architecture and used AI to derive the specification, implementation plan, progress records, and agent instructions. I directed long-running cloud Codex work with verification requirements and escalation to me when uncertain. I added datasets to SQLite and used real stored data to simulate the full workflow without provider calls. I chose API mocks and offline instance testing for the restricted validation phase, established Tailscale connectivity, and directed Codex deployment in natural language. I reviewed bounded automation/recovery requirements and required a dedicated model-driven operations container rather than a restart-only monitor. My evolving objective is an intelligent sysadmin that monitors, repairs, and writes code within architectural scope; my current requirement excludes container restarts, with diagnostic-log storage still undecided. Live operations-model inference remains disabled. I personally configured PhantomBuster settings and developed packaged contract files with AI assistance; Codex implemented the Python adapters.",
-        "verified_scope": "author_reported_design_documentation_and_review; private_records_explicitly_attribute_selected_architectural_decisions_and_operations_agent_objective_to_user",
-        "provenance": "Author's contribution interview and read-only private-document review, 15 November 2026. Architecture/specification/plan and decision history corroborate selected user decisions; they distinguish Codex technical design and execution. No independent authorship audit.",
-        "application_responsibilities": "The user authored the architecture, used AI to derive supporting documents, chose the restricted testing strategy, prepared SQLite datasets for real-data offline simulation, configured PhantomBuster settings, co-developed packaged contracts with AI, established connectivity, and directed deployment. Codex implemented Python adapters and executed delegated technical work. The user reports no separate personal review of deployment acceptance evidence. Other specific hand-written functions, hands-on debugging/additional host changes, and fine-grained document/contract authorship remain unattributed.",
-        "evidence_document": "projects/prospect-orchestrator/EVIDENCE.md",
-        "evolving_maintenance_requirement": {
-          "stated_on": "2026-11-15",
-          "objective": "Intelligent sysadmin: monitor, repair, and write source code within architectural scope.",
-          "restart_requirement": "Exclude container restarts because of Python scheduling interference and diagnostic-log backup requirements.",
-          "log_storage": "Undecided, including whether to use the database.",
-          "status": "Author-stated evolving requirement; not a verified no-restart capability of the 14 November deployment. No runtime change made."
-        }
-      },
-      "documentation_updated_on": "2026-11-15"
     }
   ]
 }
