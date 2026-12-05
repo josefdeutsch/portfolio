@@ -1,7 +1,12 @@
 # Operations and Verification
 
-The documented AWS release was deployed with an ARM64 Lambda image and a versioned migration package. In the 2 December 2026 release record, CloudFront health, sign-in redirection and rejection of anonymous API calls passed. Two dedicated test accounts signed in and opened the storefront during verification.
+The storefront runs on AWS in `us-east-1` with an ARM64 web Lambda image. On December 5, 2026, both CloudFormation stacks reached `UPDATE_COMPLETE` for the checkout release.
 
-The release record reports 34 passing web unit tests and 78 passing database unit tests, with local fixture checks for draft confirmation and order receipts. A zero quota for the configured Bedrock model blocked live chat before a draft could be returned. Full live order acceptance and notification delivery remain pending in that record.
+| Check | Recorded result |
+| --- | --- |
+| Live ordering and events, December 4 | GPT OSS 120B on Bedrock Mantle prepared a draft in chat. Confirmation saved one demo order and updated stock. Replay returned the same order, and the shopper received the AppSync event. |
+| Live checkout, December 5 | The owner opened and reloaded the unpaid checkout preview for an existing order. A second account could open neither the receipt nor the draft. The live check made no application writes. |
+| Test fixtures, December 5 | The source repository recorded 128 passing unit tests. Browser fixtures and unit tests covered deletion and inventory restoration. |
+| CloudWatch audits | Readback for the December 4 acceptance is pending CloudWatch Logs access. |
 
 [Release and limitations](https://github.com/josefdeutsch/qdf-aws-workflows/blob/main/Progress.md) · [Evidence register](EVIDENCE.md)

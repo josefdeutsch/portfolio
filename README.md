@@ -6,10 +6,10 @@ Two case studies cover conversational commerce and email-to-AI workflows. Two ar
 
 | Project | What it does | Case study |
 | --- | --- | --- |
-| **QDF AWS Workflows — Conversational Storefront** | Checks stock and store policy, prepares an order draft, and commits the order and inventory together after shopper confirmation. | [Case study](projects/qdf-aws-workflows/README.md) · [Public source](https://github.com/josefdeutsch/qdf-aws-workflows) |
+| **QDF AWS Workflows · Natural-language storefront** | An AWS starter kit for an online shop where customers can ask about stock and policies, draft an order in chat, and confirm it. | [Case study and tech stack](projects/qdf-aws-workflows/README.md) · [Live demo](https://dlvuix2knnkqk.cloudfront.net/storefront) · [Public source](https://github.com/josefdeutsch/qdf-aws-workflows) |
 | **QDF — AI Email Processing Framework** | Routes eligible Gmail requests to bounded AI tasks and returns replies with selected attachments. | [Case study](projects/qdf/README.md) |
 
-The two QDF projects have separate codebases and verification records. The storefront is an AWS reference app with a public implementation. The email framework has a public case study and private source available for technical review on request.
+The two QDF projects have separate codebases and verification records. The storefront starter kit has a public implementation. The email framework has a public case study and private source available for technical review on request.
 
 ## Digital art
 
@@ -27,7 +27,7 @@ Completed an independent art project originally presented on its own website. [W
 
 | Project | Recorded result | Scope |
 | --- | --- | --- |
-| QDF AWS Workflows | 34 web and 78 database unit tests passed | [2 December 2026 release record](projects/qdf-aws-workflows/EVIDENCE.md). Local fixture testing covered confirmation and the order receipt. The record documents a Bedrock quota block on live chat. |
+| QDF AWS Workflows | 128 unit tests passed in the source repository | [December 4–5, 2026 evidence](projects/qdf-aws-workflows/EVIDENCE.md). Live checks covered conversational ordering, AppSync delivery, and checkout review. Deletion and inventory restoration were tested with fixtures. |
 | QDF Email Framework | 138 tests and three subtests passed | [14 November 2026 export](projects/qdf/EVIDENCE.md). Providers were mocked and website tests were excluded. |
 
 See the [reviewer guide](REVIEW_GUIDE.md) or [portfolio index](portfolio.json) for evidence and navigation. Run `python3 scripts/check_portfolio.py` from the repository root to verify the documentation structure, references, and index.

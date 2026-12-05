@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository_kind": "documentation_portfolio",
-  "content_baseline_date": "2026-12-02",
+  "content_baseline_date": "2026-12-05",
   "target_roles": [
     "Backend Engineer",
     "Applied AI Engineer",
@@ -23,22 +23,27 @@
   "projects": [
     {
       "id": "qdf-aws-workflows",
-      "name": "QDF AWS Workflows — Conversational Storefront",
+      "name": "QDF AWS Workflows · Natural-language storefront",
       "aliases": [
-        "Quick & Dirty Fix AWS Workflows"
+        "Quick & Dirty Fix AWS Workflows",
+        "QDF AWS Workflows — Conversational Storefront"
       ],
-      "summary": "Reference storefront with account-scoped catalog and order tools, order drafts, explicit confirmation, and transactional order and inventory updates.",
+      "summary": "AWS starter kit for a natural-language online store with stock and policy lookups, reviewable cart drafts, explicit confirmation, and an unpaid checkout preview.",
       "stack": [
         "Next.js",
+        "React",
         "TypeScript",
-        "Amazon Bedrock",
+        "Amazon Bedrock Mantle with GPT OSS 120B",
         "Amazon Cognito",
         "AWS Lambda",
+        "Amazon CloudFront",
         "Amazon Aurora DSQL",
         "AWS AppSync Events",
-        "Python AWS CDK"
+        "Python AWS CDK",
+        "AWS CloudFormation"
       ],
       "source_url": "https://github.com/josefdeutsch/qdf-aws-workflows",
+      "demo_url": "https://dlvuix2knnkqk.cloudfront.net/storefront",
       "capabilities": [
         {
           "id": "conversational-tools",
@@ -63,6 +68,16 @@
           "summary": "Event publishing after a newly committed order",
           "evidence_ids": [
             "E03"
+          ],
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "status": "inspected_public_source"
+        },
+        {
+          "id": "saved-orders-and-checkout",
+          "summary": "Account-scoped unpaid checkout previews and transactional deletion that restores stock",
+          "evidence_ids": [
+            "E06",
+            "E07"
           ],
           "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
           "status": "inspected_public_source"
@@ -94,11 +109,24 @@
           "qualifications": "Database unit tests in the source repository.",
           "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
           "executed_in_this_repository": false
+        },
+        {
+          "id": "reported-checkout-release-tests",
+          "value": 128,
+          "unit": "passing_tests",
+          "observed_on": "2026-12-05",
+          "provenance": "historical_test_run_reported",
+          "evidence_ids": [
+            "E06"
+          ],
+          "qualifications": "Web and database unit tests in the source repository for the checkout release.",
+          "evidence_document": "projects/qdf-aws-workflows/EVIDENCE.md",
+          "executed_in_this_repository": false
         }
       ],
       "limitations": [
-        "The release record reports that the configured Bedrock model had zero quota, blocking live chat and full order acceptance.",
-        "The reference storefront has one product. Payment, fulfillment, and voice are outside current scope."
+        "The starter kit has one sample product and offers an unpaid checkout preview. A voice interface, payment collection, and fulfillment are future work.",
+        "The live checkout run reviewed an existing order. Deletion and inventory restoration were verified with local fixtures."
       ],
       "directory": "projects/qdf-aws-workflows",
       "documents": {
